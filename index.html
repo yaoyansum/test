@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>骑自行车动画</title>
+  <style>
+    :root { --sky: #dff4ff; --road: #4b5563; --bike: #ef4444; }
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+    body { display: grid; place-items: center; background: #8dd3f5; }
+    svg { width: 100vw; height: 100vh; display: block; }
+
+    .wheel { transform-box: fill-box; transform-origin: center; animation: spin 1.1s linear infinite; }
+    .road-line { animation: moveRoad 1.1s linear infinite; }
+    .cloud { animation: cloudMove 18s linear infinite; }
+    .cloud.slow { animation-duration: 24s; animation-delay: -8s; }
+    .crank { transform-box: fill-box; transform-origin: center; animation: spin 1.1s linear infinite; }
+    .pedal-arm-a { transform-box: fill-box; transform-origin: 50% 50%; animation: pedalArm 1.1s linear infinite; }
+    .pedal-arm-b { transform-box: fill-box; transform-origin: 50% 50%; animation: pedalArm 1.1s linear infinite reverse; }
+    .leg-front { transform-origin: 430px 395px; animation: legFront 1.1s ease-in-out infinite; }
+    .leg-back { transform-origin: 430px 395px; animation: legBack 1.1s ease-in-out infinite; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes moveRoad { from { transform: translateX(0); } to { transform: translateX(-180px); } }
+    @keyframes cloudMove { from { transform: translateX(1100px); } to { transform: translateX(-700px); } }
+    @keyframes pedalArm { to { transform: rotate(360deg); } }
+    @keyframes legFront {
+      0%,100% { transform: rotate(-18deg); }
+      50% { transform: rotate(18deg); }
+    }
+    @keyframes legBack {
+      0%,100% { transform: rotate(18deg); }
+      50% { transform: rotate(-18deg); }
+    }
+  </svg>
+</head>
+<body>
+  <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" role="img" aria-label="骑自行车的动画场景">
+    <defs>
+      <linearGradient id="sky" x2="0" y2="1">
+        <stop offset="0" stop-color="#79c9f2"/><stop offset="1" stop-color="#eaf8ff"/>
+      </linearGradient>
+      <linearGradient id="road" x2="0" y2="1">
+        <stop offset="0" stop-color="#687282"/><stop offset="1" stop-color="#3d4654"/>
+      </linearGradient>
+      <filter id="shadow"><feGaussianBlur stdDeviation="7"/></filter>
+    </defs>
+
+    <rect width="1280" height="720" fill="url(#sky)"/>
+
+    <g fill="#fff" opacity=".9">
+      <g class="cloud"><ellipse cx="100" cy="170" rx="55" ry="25"/><ellipse cx="145" cy="155" rx="42" ry="34"/><ellipse cx="185" cy="172" rx="55" ry="24"/></g>
+      <g class="cloud slow"><ellipse cx="600" cy="120" rx="70" ry="28"/><ellipse cx="650" cy="102" rx="48" ry="38"/><ellipse cx="700" cy="122" rx="62" ry="26"/></g>
+      <g class="cloud"><ellipse cx="930" cy="210" rx="48" ry="20"/><ellipse cx="968" cy="198" rx="36" ry="28"/><ellipse cx="1004" cy="212" rx="48" ry="19"/></g>
+    </g>
+
+    <path d="M0 500 Q180 410 340 470 T650 430 T980 455 T1280 420 V720 H0Z" fill="#7ab76a"/>
+    <path d="M0 540 Q220 470 420 520 T800 500 T1280 490 V720 H0Z" fill="#9bd37f"/>
+
+    <g fill="#5a9d55">
+      <circle cx="120" cy="485" r="54"/><circle cx="165" cy="500" r="46"/><circle cx="1080" cy="470" r="58"/><circle cx="1135" cy="500" r="44"/><circle cx="1190" cy="480" r="50"/>
+    </g>
+
+    <rect y="540" width="1280" height="180" fill="url(#road)"/>
+    <path d="M0 560 Q640 548 1280 560" fill="none" stroke="#87909d" stroke-width="3" opacity=".5"/>
+
+    <g class="road-line" fill="#f4df9b">
+      <rect x="60" y="625" width="120" height="12" rx="6"/><rect x="240" y="625" width="120" height="12" rx="6"/><rect x="420" y="625" width="120" height="12" rx="6"/><rect x="600" y="625" width="120" height="12" rx="6"/><rect x="780" y="625" width="120" height="12" rx="6"/><rect x="960" y="625" width="120" height="12" rx="6"/><rect x="1140" y="625" width="120" height="12" rx="6"/><rect x="1320" y="625" width="120" height="12" rx="6"/><rect x="1500" y="625" width="120" height="12" rx="6"/>
+    </g>
+
+    <ellipse cx="640" cy="650" rx="290" ry="24" fill="#202733" opacity=".25" filter="url(#shadow)"/>
+
+    <g id="bike-and-rider">
+      <!-- 后轮 -->
+      <g class="wheel" transform="translate(430 540)">
+        <circle r="105" fill="none" stroke="#20252d" stroke-width="12"/>
+        <circle r="94" fill="none" stroke="#697789" stroke-width="3"/>
+        <g stroke="#d5dde5" stroke-width="2">
+          <line x1="0" y1="-94" x2="0" y2="94"/><line x1="-94" y1="0" x2="94" y2="0"/><line x1="-66" y1="-66" x2="66" y2="66"/><line x1="66" y1="-66" x2="-66" y2="66"/>
+        </g>
+        <circle r="8" fill="#20252d"/>
+      </g>
+
+      <!-- 前轮 -->
+      <g class="wheel" transform="translate(790 540)">
+        <circle r="105" fill="none" stroke="#20252d" stroke-width="12"/>
+        <circle r="94" fill="none" stroke="#697789" stroke-width="3"/>
+        <g stroke="#d5dde5" stroke-width="2">
+          <line x1="0" y1="-94" x2="0" y2="94"/><line x1="-94" y1="0" x2="94" y2="0"/><line x1="-66" y1="-66" x2="66" y2="66"/><line x1="66" y1="-66" x2="-66" y2="66"/>
+        </g>
+        <circle r="8" fill="#20252d"/>
+      </g>
+
+      <!-- 车架 -->
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M430 540 L520 540 L610 445 L430 540" stroke="var(--bike)" stroke-width="14"/>
+        <path d="M520 540 L610 445 L730 540 L520 540" stroke="var(--bike)" stroke-width="14"/>
+        <path d="M610 445 L790 540" stroke="#20252d" stroke-width="10"/>
+        <path d="M520 540 L610 445" stroke="#20252d" stroke-width="8"/>
+      </g>
+
+      <!-- 曲柄与踏板 -->
+      <g class="crank" transform="translate(610 540)">
+        <circle r="33" fill="#edf1f4" stroke="#20252d" stroke-width="8"/>
+        <g class="pedal-arm-a"><line x1="0" y1="0" x2="0" y2="42" stroke="#20252d" stroke-width="7"/><rect x="-17" y="38" width="34" height="9" rx="4" fill="#20252d"/></g>
+        <g class="pedal-arm-b"><line x1="0" y1="0" x2="0" y2="42" stroke="#20252d" stroke-width="7"/><rect x="-17" y="38" width="34" height="9" rx="4" fill="#20252d"/></g>
+      </g>
+
+      <!-- 车把与座椅 -->
+      <path d="M790 540 L762 450 L732 440" fill="none" stroke="#20252d" stroke-width="10" stroke-linecap="round"/>
+      <path d="M732 440 Q760 428 782 444" fill="none" stroke="#20252d" stroke-width="9"/>
+      <path d="M610 445 L594 415" fill="none" stroke="#20252d" stroke-width="10"/>
+      <path d="M565 415 Q610 407 636 415" fill="none" stroke="#20252d" stroke-width="14" stroke-linecap="round"/>
+
+      <!-- 双腿，臀部作为支点 -->
+      <g stroke="#315a88" stroke-width="34" stroke-linecap="round">
+        <path class="leg-back" d="M610 395 Q610 470 610 540" fill="none"/>
+        <path class="leg-front" d="M610 395 Q610 470 610 540" fill="none"/>
+      </g>
+      <g fill="#20252d">
+        <circle cx="610" cy="540" r="13"/><circle cx="610" cy="540" r="13"/>
+      </g>
+
+      <!-- 身体与头部 -->
+      <path d="M586 395 Q552 370 512 380 Q494 407 512 430 L600 422Z" fill="#2563eb"/>
+      <path d="M588 400 Q640 392 674 430 L648 445 Q610 414 572 424Z" fill="#1d4ed8"/>
+
+      <g>
+        <circle cx="512" cy="354" r="38" fill="#f1bd86"/>
+        <path d="M476 348 Q490 308 535 320 Q554 331 550 352 Q526 338 476 348Z" fill="#20252d"/>
+        <path d="M476 342 Q454 350 444 370 Q468 376 484 360Z" fill="#20252d"/>
+      </g>
+
+      <!-- 手臂 -->
+      <g fill="none" stroke="#f1bd86" stroke-width="20" stroke-linecap="round">
+        <path d="M575 405 Q650 420 732 440"/>
+      </g>
+
+      <!-- 鞋子 -->
+      <g fill="#f8fafc" stroke="#20252d" stroke-width="6">
+        <ellipse cx="610" cy="588" rx="25" ry="10"/>
+      </g>
+    </g>
+  </svg>
+</body>
+</html>
